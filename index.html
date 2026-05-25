@@ -3,22 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Discipline & Success Dashboard</title>
+    <title>Ultimate Discipline & Evolution Dashboard</title>
     <style>
         :root {
-            --bg-dark: #0a0a0c;
-            --card-bg: #141419;
+            --bg-dark: #050508;
+            --card-bg: rgba(20, 20, 28, 0.7);
             --neon-green: #39ff14;
             --neon-purple: #9d4edd;
+            --neon-blue: #00f0ff;
+            --neon-pink: #ff0055;
             --text-main: #f0f0f3;
-            --border-color: #2a2a35;
+            --border-color: #22223b;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
@@ -28,122 +30,150 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 2rem;
+            padding: 3rem 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Particle Canvas */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
         }
 
         .container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
             gap: 2.5rem;
             width: 100%;
-            max-width: 1200px;
+            max-width: 1400px;
+            z-index: 1;
+            position: relative;
         }
 
         .card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 2rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            justify-content: space-between;
+            min-height: 420px;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
         }
 
         .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(57, 255, 20, 0.05);
+            transform: translateY(-8px);
+            border-color: #44445c;
+            box-shadow: 0 20px 40px rgba(0, 240, 255, 0.05);
         }
 
         h2 {
             margin-bottom: 1.5rem;
-            font-size: 1.2rem;
-            letter-spacing: 2px;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
             text-transform: uppercase;
-            color: #888;
+            color: #8a8a9e;
+            text-align: center;
+            width: 100%;
+        }
+
+        .sub-text {
+            font-size: 0.9rem;
+            color: #62627a;
+            margin-bottom: 1.5rem;
+            text-align: center;
         }
 
         hr {
             width: 100%;
             border: 0;
             height: 1px;
-            background: var(--border-color);
+            background: linear-gradient(to right, transparent, var(--border-color), transparent);
             margin: 1.5rem 0;
         }
 
-        /* --- SWITCHES STYLING --- */
+        /* --- MODULE 1: SWITCHES --- */
         .switch-group {
             display: flex;
             justify-content: space-between;
             align-items: center;
             width: 100%;
-            margin: 0.75rem 0;
+            margin: 0.6rem 0;
         }
 
         .switch-group label {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             letter-spacing: 1px;
+            color: #b5b5c3;
         }
 
         .toggle-switch {
             appearance: none;
-            width: 60px;
-            height: 30px;
-            background-color: #333;
-            border-radius: 15px;
+            width: 55px;
+            height: 28px;
+            background-color: #252530;
+            border-radius: 14px;
             position: relative;
             cursor: pointer;
-            transition: background-color 0.4s ease;
+            transition: background-color 0.3s elements, box-shadow 0.3s ease;
         }
 
         .toggle-switch::before {
             content: '';
             position: absolute;
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             border-radius: 50%;
             top: 3px;
             left: 3px;
-            background-color: #fff;
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background-color: #ffffff;
+            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
 
         .toggle-switch:checked {
             background-color: var(--neon-green);
-            box-shadow: 0 0 15px var(--neon-green);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
         }
 
         .toggle-switch:checked::before {
-            transform: translateX(30px);
+            transform: translateX(27px);
         }
 
         .master-success label {
-            font-weight: bold;
-            color: #666;
-            transition: color 0.4s;
+            font-weight: 700;
+            color: #49495e;
+            transition: color 0.4s ease;
         }
 
         .master-success .toggle-switch:checked {
-            background-color: #ff0055;
-            box-shadow: 0 0 20px #ff0055;
+            background-color: var(--neon-pink);
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.6);
         }
 
-        /* --- GAUGE STYLING --- */
+        /* --- MODULE 2: GAUGE --- */
         .gauge-wrapper {
             width: 200px;
             height: 100px;
             overflow: hidden;
             position: relative;
-            margin-bottom: 2rem;
+            margin-bottom: 1rem;
         }
 
         .gauge-body {
             width: 200px;
             height: 200px;
             border-radius: 50%;
-            background: #222;
+            background: #1a1a24;
             position: relative;
         }
 
@@ -154,19 +184,19 @@
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            background: conic-gradient(var(--neon-green) 0deg, #222 0deg);
+            background: conic-gradient(var(--neon-blue) 0deg, #1a1a24 0deg);
             transform: rotate(-90deg);
-            transition: background 0.5s ease;
+            transition: background 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .gauge-cover {
-            width: 80%;
-            height: 80%;
-            background: var(--card-bg);
+            width: 84%;
+            height: 84%;
+            background: #101015;
             border-radius: 50%;
             position: absolute;
-            top: 10%;
-            left: 10%;
+            top: 8%;
+            left: 8%;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
@@ -175,65 +205,69 @@
         }
 
         #gaugeText {
-            font-size: 2rem;
-            font-weight: bold;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #fff;
         }
 
-        .gauge-controls {
+        .gauge-controls, .plug-grid {
             display: flex;
             gap: 0.5rem;
             width: 100%;
         }
 
-        .gauge-btn, .plug-btn {
-            background: #222;
+        .btn-interactive {
+            background: #1b1b24;
             border: 1px solid var(--border-color);
-            color: #aaa;
-            padding: 0.6rem 1rem;
-            border-radius: 8px;
+            color: #9292a6;
+            padding: 0.7rem 0.5rem;
+            border-radius: 10px;
             cursor: pointer;
             flex: 1;
-            font-weight: 500;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
             transition: all 0.3s ease;
         }
 
         .gauge-btn.active {
-            background: var(--neon-green);
+            background: var(--neon-blue);
             color: #000;
-            box-shadow: 0 0 15px var(--neon-green);
-            border-color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+            border-color: var(--neon-blue);
         }
 
-        /* --- BATTERY STYLING --- */
+        /* --- MODULE 3: BATTERY --- */
         .battery-container {
-            width: 100px;
-            height: 180px;
-            border: 4px solid #444;
-            border-radius: 12px;
+            width: 90px;
+            height: 160px;
+            border: 3px solid #323242;
+            border-radius: 14px;
             position: relative;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             padding: 4px;
             display: flex;
             align-items: flex-end;
+            background: #0d0d12;
         }
 
         .battery-head {
-            width: 40px;
-            height: 12px;
-            background: #444;
+            width: 34px;
+            height: 10px;
+            background: #323242;
             position: absolute;
-            top: -14px;
+            top: -12px;
             left: 50%;
             transform: translateX(-50%);
-            border-radius: 4px 4px 0 0;
+            border-radius: 5px 5px 0 0;
         }
 
         .battery-level {
             width: 100%;
             height: 0%;
-            background: linear-gradient(to top, var(--neon-purple), #c77dff);
-            border-radius: 6px;
-            transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(to top, var(--neon-purple), #d4a373);
+            border-radius: 8px;
+            transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .battery-percentage {
@@ -241,74 +275,242 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: 1.5rem;
-            font-weight: bold;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.7);
         }
 
         .plug-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
-            width: 100%;
+            gap: 0.5rem;
         }
 
         .plug-btn.active {
             background: var(--neon-purple);
             color: white;
-            box-shadow: 0 0 15px var(--neon-purple);
+            box-shadow: 0 0 15px rgba(157, 78, 221, 0.4);
             border-color: var(--neon-purple);
+        }
+
+        /* --- MODULE 4: BE ORIGINAL GRID --- */
+        .identity-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            background: #1f1f2e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.4s ease;
+            border: 1px solid transparent;
+        }
+
+        .avatar.follower {
+            color: #4e4e61;
+        }
+
+        .avatar.follower.active {
+            transform: scale(0.95);
+            background: #151522;
+            color: #333344;
+        }
+
+        .avatar.self {
+            color: #8a8a9e;
+            border: 1px dashed #44445c;
+        }
+
+        .avatar.self.active {
+            background: linear-gradient(45deg, #ff0055, #00f0ff, #39ff14);
+            color: #fff;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+            transform: scale(1.15) rotate(360deg);
+            border-style: solid;
+        }
+
+        #identityMessage {
+            font-weight: 600;
+            height: 20px;
+            transition: color 0.3s;
+        }
+
+        /* --- MODULE 5: THE JUDGMENT SHIELD --- */
+        .shield-view {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .center-core {
+            width: 50px;
+            height: 50px;
+            background: #ff3366;
+            border-radius: 50%;
+            z-index: 2;
+            transition: all 0.4s;
+            box-shadow: 0 0 15px rgba(255, 51, 102, 0.4);
+        }
+
+        .judgment-pointer {
+            position: absolute;
+            font-size: 1.2rem;
+            transition: transform 0.5s ease, opacity 0.4s;
+            opacity: 0.7;
+        }
+
+        .p1 { top: 0; transform: rotate(90deg); }
+        .p2 { right: 0; transform: rotate(180deg); }
+        .p3 { bottom: 0; transform: rotate(270deg); }
+        .p4 { left: 0; transform: rotate(0deg); }
+
+        .shield-view.protected .center-core {
+            background: var(--neon-blue);
+            box-shadow: 0 0 25px var(--neon-blue);
+            transform: scale(1.1);
+        }
+
+        .shield-view.protected .judgment-pointer {
+            transform: scale(0.7) translate(15px);
+            opacity: 0.1;
+        }
+
+        .shield-btn {
+            width: 100%;
+        }
+        .shield-btn.active {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+        }
+
+        /* --- MODULE 6: ZONE PROGRESSION --- */
+        .zone-track {
+            width: 100%;
+            height: 12px;
+            background: #1a1a24;
+            border-radius: 6px;
+            position: relative;
+            margin: 2.5rem 0;
+        }
+
+        .zone-progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(to right, #ff0055, #ffb703, #39ff14);
+            border-radius: 6px;
+            transition: width 0.5s ease;
+        }
+
+        .zone-node {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: #252533;
+            border: 3px solid #444;
+            border-radius: 50%;
+            transition: all 0.4s;
+        }
+
+        .zone-node.n1 { left: 0%; }
+        .zone-node.n2 { left: 50%; }
+        .zone-node.n3 { left: 100%; }
+
+        .zone-node.active {
+            background: #fff;
+            box-shadow: 0 0 10px #fff;
+            transform: translate(-50%, -50%) scale(1.2);
+        }
+
+        .zone-node.n1.active { border-color: #ff0055; }
+        .zone-node.n2.active { border-color: #ffb703; }
+        .zone-node.n3.active { border-color: #39ff14; }
+
+        #zoneTitle {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.1);
+        }
+
+        .zone-controls {
+            display: flex;
+            gap: 0.5rem;
+            width: 100%;
         }
     </style>
 </head>
 <body>
 
+    <canvas id="particleCanvas"></canvas>
+
     <main class="container">
-        <section class="card section-switches">
-            <h2>The Success Formula</h2>
-            <div class="switch-group">
-                <label>Motivation</label>
-                <input type="checkbox" id="motivation" class="toggle-switch">
-            </div>
-            <div class="switch-group">
-                <label>Discipline</label>
-                <input type="checkbox" id="discipline" class="toggle-switch">
-            </div>
-            <div class="switch-group">
-                <label>Dedication</label>
-                <input type="checkbox" id="dedication" class="toggle-switch">
-            </div>
-            <div class="switch-group">
-                <label>Consistency</label>
-                <input type="checkbox" id="consistency" class="toggle-switch">
-            </div>
-            <hr>
-            <div class="switch-group master-success">
-                <label>SUCCESS</label>
-                <input type="checkbox" id="successMaster" class="toggle-switch" disabled>
+        <section class="card">
+            <h2>The Formula</h2>
+            <p class="sub-text">Motivation is just the ignition hook.</p>
+            <div style="width:100%">
+                <div class="switch-group">
+                    <label>Motivation</label>
+                    <input type="checkbox" id="motivation" class="toggle-switch">
+                </div>
+                <div class="switch-group">
+                    <label>Discipline</label>
+                    <input type="checkbox" id="discipline" class="toggle-switch">
+                </div>
+                <div class="switch-group">
+                    <label>Dedication</label>
+                    <input type="checkbox" id="dedication" class="toggle-switch">
+                </div>
+                <div class="switch-group">
+                    <label>Consistency</label>
+                    <input type="checkbox" id="consistency" class="toggle-switch">
+                </div>
+                <hr>
+                <div class="switch-group master-success">
+                    <label>SUCCESS</label>
+                    <input type="checkbox" id="successMaster" class="toggle-switch" disabled>
+                </div>
             </div>
         </section>
 
-        <section class="card section-gauge">
-            <h2>Execution Dashboard</h2>
+        <section class="card">
+            <h2>Execution Rate</h2>
+            <p class="sub-text">Action outputs dictate metrics.</p>
             <div class="gauge-wrapper">
                 <div class="gauge-body">
                     <div class="gauge-fill" id="gaugeFill"></div>
                     <div class="gauge-cover">
                         <span id="gaugeText">0%</span>
-                        <small>SUCCESS</small>
+                        <small style="color:#52526b; font-size: 0.7rem; letter-spacing:1px;">OUTPUT</small>
                     </div>
                 </div>
             </div>
             <div class="gauge-controls">
-                <button class="gauge-btn" data-value="15">Planning</button>
-                <button class="gauge-btn" data-value="35">Action</button>
-                <button class="gauge-btn" data-value="50">Discipline</button>
+                <button class="btn-interactive gauge-btn" data-value="15">Planning</button>
+                <button class="btn-interactive gauge-btn" data-value="35">Action</button>
+                <button class="btn-interactive gauge-btn" data-value="50">Discipline</button>
             </div>
         </section>
 
-        <section class="card section-battery">
-            <h2>Fuel Your Goals</h2>
+        <section class="card">
+            <h2>Capacity Resiliency</h2>
+            <p class="sub-text">Stack properties to fill reserves.</p>
             <div class="battery-container">
                 <div class="battery-head"></div>
                 <div class="battery-body">
@@ -317,10 +519,57 @@
                 </div>
             </div>
             <div class="plug-grid">
-                <button class="plug-btn" data-charge="25">Risks</button>
-                <button class="plug-btn" data-charge="25">Hard Work</button>
-                <button class="plug-btn" data-charge="25">Consistency</button>
-                <button class="plug-btn" data-charge="25">Patience</button>
+                <button class="btn-interactive plug-btn" data-charge="25">Risks</button>
+                <button class="btn-interactive plug-btn" data-charge="25">Hard Work</button>
+                <button class="btn-interactive plug-btn" data-charge="25">Consistency</button>
+                <button class="btn-interactive plug-btn" data-charge="25">Patience</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Social Alignment</h2>
+            <p class="sub-text">Break away from crowd dynamics.</p>
+            <div class="identity-grid">
+                <div class="avatar follower">👥</div>
+                <div class="avatar follower">👥</div>
+                <div class="avatar follower">👥</div>
+                <div class="avatar follower">👥</div>
+                <div class="avatar self" id="selfNode">👤</div>
+                <div class="avatar follower">👥</div>
+                <div class="avatar follower">👥</div>
+                <div class="avatar follower">👥</div>
+                <div class="avatar follower">👥</div>
+            </div>
+            <div id="identityMessage" class="sub-text">Click elements to interact</div>
+        </section>
+
+        <section class="card">
+            <h2>External Noise Shield</h2>
+            <p class="sub-text">Isolate focus variables.</p>
+            <div class="shield-view" id="shieldView">
+                <div class="judgment-pointer p1">👉</div>
+                <div class="judgment-pointer p2">👉</div>
+                <div class="center-core"></div>
+                <div class="judgment-pointer p3">👉</div>
+                <div class="judgment-pointer p4">👉</div>
+            </div>
+            <button class="btn-interactive shield-btn" id="shieldToggleBtn">Ignore Opinions</button>
+        </section>
+
+        <section class="card">
+            <h2>State Shift Progression</h2>
+            <p class="sub-text">Break structural paradigms.</p>
+            <div id="zoneTitle" style="color: #ff0055;">COMFORT ZONE</div>
+            <div class="zone-track">
+                <div class="zone-progress" id="zoneProgress"></div>
+                <div class="zone-node n1 active"></div>
+                <div class="zone-node n2"></div>
+                <div class="zone-node n3"></div>
+            </div>
+            <div class="zone-controls">
+                <button class="btn-interactive zone-btn" data-zone="1" style="border-color:#ff0055">Zone 1</button>
+                <button class="btn-interactive zone-btn" data-zone="2">Zone 2</button>
+                <button class="btn-interactive zone-btn" data-zone="3">Zone 3</button>
             </div>
         </section>
     </main>
@@ -329,7 +578,61 @@
         document.addEventListener("DOMContentLoaded", () => {
             
             // ==========================================
-            // 1. THE SWITCHES INTERACTION
+            // BACKGROUND AMBIENT PARTICLES
+            // ==========================================
+            const canvas = document.getElementById('particleCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 1.5 + 0.5;
+                    this.speedY = Math.random() * 0.8 + 0.2;
+                    this.speedX = (Math.random() - 0.5) * 0.3;
+                    this.opacity = Math.random() * 0.5 + 0.1;
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+                    if (this.y > canvas.height) {
+                        this.y = 0;
+                        this.x = Math.random() * canvas.width;
+                    }
+                }
+                draw() {
+                    ctx.fillStyle = `rgba(240, 240, 243, ${this.opacity})`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            for(let i = 0; i < 70; i++) {
+                particles.push(new Particle());
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+
+
+            // ==========================================
+            // MODULE 1: THE SWITCHES
             // ==========================================
             const switches = {
                 motivation: document.getElementById('motivation'),
@@ -340,14 +643,12 @@
             };
 
             function checkSwitches() {
-                // Video rule logic: Motivation alone won't get you to success.
-                // Discipline, Dedication, and Consistency are mandatory.
                 if (switches.discipline.checked && switches.dedication.checked && switches.consistency.checked) {
                     switches.success.checked = true;
-                    document.querySelector('.master-success label').style.color = '#ff0055';
+                    document.querySelector('.master-success label').style.color = 'var(--neon-pink)';
                 } else {
                     switches.success.checked = false;
-                    document.querySelector('.master-success label').style.color = '#666';
+                    document.querySelector('.master-success label').style.color = '#49495e';
                 }
             }
 
@@ -357,8 +658,9 @@
                 }
             });
 
+
             // ==========================================
-            // 2. THE DASHBOARD GAUGE INTERACTION
+            // MODULE 2: GAUGE
             // ==========================================
             const gaugeButtons = document.querySelectorAll('.gauge-btn');
             const gaugeFill = document.getElementById('gaugeFill');
@@ -368,7 +670,6 @@
             gaugeButtons.forEach(btn => {
                 btn.addEventListener('click', () => {
                     const val = parseInt(btn.dataset.value);
-                    
                     if (btn.classList.contains('active')) {
                         btn.classList.remove('active');
                         currentGaugeValue -= val;
@@ -376,16 +677,15 @@
                         btn.classList.add('active');
                         currentGaugeValue += val;
                     }
-
-                    // Maps 0-100% to a clean 0-180 degree semi-circle gradient representation
                     const degrees = (currentGaugeValue / 100) * 180;
-                    gaugeFill.style.background = `conic-gradient(var(--neon-green) ${degrees}deg, #222 ${degrees}deg)`;
+                    gaugeFill.style.background = `conic-gradient(var(--neon-blue) ${degrees}deg, #1a1a24 ${degrees}deg)`;
                     gaugeText.textContent = `${currentGaugeValue}%`;
                 });
             });
 
+
             // ==========================================
-            // 3. THE BATTERY INTERACTION
+            // MODULE 3: BATTERY
             // ==========================================
             const plugButtons = document.querySelectorAll('.plug-btn');
             const batteryLevel = document.getElementById('batteryLevel');
@@ -395,7 +695,6 @@
             plugButtons.forEach(btn => {
                 btn.addEventListener('click', () => {
                     const chargeVal = parseInt(btn.dataset.charge);
-
                     if (btn.classList.contains('active')) {
                         btn.classList.remove('active');
                         currentCharge -= chargeVal;
@@ -403,14 +702,106 @@
                         btn.classList.add('active');
                         currentCharge += chargeVal;
                     }
-
                     batteryLevel.style.height = `${currentCharge}%`;
                     batteryPercentage.textContent = `${currentCharge}%`;
-
+                    
                     if (currentCharge === 100) {
-                        batteryLevel.style.boxShadow = "0 0 20px var(--neon-purple)";
+                        batteryLevel.style.boxShadow = "0 0 25px var(--neon-purple)";
                     } else {
                         batteryLevel.style.boxShadow = "none";
+                    }
+                });
+            });
+
+
+            // ==========================================
+            // MODULE 4: BE ORIGINAL
+            // ==========================================
+            const followers = document.querySelectorAll('.avatar.follower');
+            const selfNode = document.getElementById('selfNode');
+            const identityMessage = document.getElementById('identityMessage');
+
+            followers.forEach(f => {
+                f.addEventListener('click', () => {
+                    f.classList.toggle('active');
+                    if(!selfNode.classList.contains('active')) {
+                        identityMessage.textContent = "You are following the crowd.";
+                        identityMessage.style.color = "#62627a";
+                    }
+                });
+            });
+
+            selfNode.addEventListener('click', () => {
+                selfNode.classList.toggle('active');
+                if(selfNode.classList.contains('active')) {
+                    identityMessage.textContent = "Be Original. Define yourself.";
+                    identityMessage.style.color = "var(--neon-green)";
+                    // Reset crowd actions
+                    followers.forEach(f => f.classList.remove('active'));
+                } else {
+                    identityMessage.textContent = "Click elements to interact";
+                    identityMessage.style.color = "#62627a";
+                }
+            });
+
+
+            // ==========================================
+            // MODULE 5: JUDGMENT SHIELD
+            // ==========================================
+            const shieldToggleBtn = document.getElementById('shieldToggleBtn');
+            const shieldView = document.getElementById('shieldView');
+
+            shieldToggleBtn.addEventListener('click', () => {
+                const isProtected = shieldView.classList.toggle('protected');
+                shieldToggleBtn.classList.toggle('active');
+                
+                if(isProtected) {
+                    shieldToggleBtn.textContent = "Noise Filtered";
+                } else {
+                    shieldToggleBtn.textContent = "Ignore Opinions";
+                }
+            });
+
+
+            // ==========================================
+            // MODULE 6: ZONE PROGRESSION
+            // ==========================================
+            const zoneBtns = document.querySelectorAll('.zone-btn');
+            const zoneProgress = document.getElementById('zoneProgress');
+            const zoneTitle = document.getElementById('zoneTitle');
+            const nodes = {
+                1: document.querySelector('.zone-node.n1'),
+                2: document.querySelector('.zone-node.n2'),
+                3: document.querySelector('.zone-node.n3')
+            };
+
+            zoneBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const zone = parseInt(btn.dataset.zone);
+                    
+                    // Reset active states across elements
+                    zoneBtns.forEach(b => b.style.borderColor = 'var(--border-color)');
+                    Object.values(nodes).forEach(n => n.classList.remove('active'));
+
+                    if(zone === 1) {
+                        zoneProgress.style.width = "0%";
+                        nodes[1].classList.add('active');
+                        zoneTitle.textContent = "COMFORT ZONE";
+                        zoneTitle.style.color = "#ff0055";
+                        btn.style.borderColor = "#ff0055";
+                    } else if(zone === 2) {
+                        zoneProgress.style.width = "50%";
+                        nodes[1].classList.add('active');
+                        nodes[2].classList.add('active');
+                        zoneTitle.textContent = "FEAR ZONE";
+                        zoneTitle.style.color = "#ffb703";
+                        btn.style.borderColor = "#ffb703";
+                    } else if(zone === 3) {
+                        zoneProgress.style.width = "100%";
+                        Object.values(nodes).forEach(n => n.classList.add('active'));
+                        zoneTitle.textContent = "GROWTH ZONE";
+                        zoneTitle.style.color = "var(--neon-green)";
+                        btn.style.borderColor = "var(--neon-green)";
                     }
                 });
             });
@@ -418,5 +809,3 @@
     </script>
 </body>
 </html>
-
-
